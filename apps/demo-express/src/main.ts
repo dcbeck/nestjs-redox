@@ -7,7 +7,7 @@ import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redox';
+import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redoc-serve';
 
 import helmet from 'helmet';
 import { AppModule } from './app/app.module';
@@ -19,7 +19,7 @@ async function bootstrap() {
   app.setGlobalPrefix(globalPrefix);
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('NESTJS-REDOX API')
+    .setTitle('NestJS Redoc Serve API')
     .setDescription('some description')
     .setVersion('1.0.0')
     .addBearerAuth()

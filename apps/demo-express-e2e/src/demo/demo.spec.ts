@@ -25,8 +25,8 @@ describe('GET /api/reference', () => {
 
   it('should render redoc v3 with custom css', async () => {
     const page = await browser.newPage();
-    const pageErrors: string[] = [];
-    page.on('pageerror', (error) => pageErrors.push(error.message));
+    const pageErrors: unknown[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error));
 
     await page.setExtraHTTPHeaders({
       Authorization: `Basic ${Buffer.from('test:test').toString('base64')}`,
@@ -44,7 +44,7 @@ describe('GET /api/reference', () => {
     expect(width).toBe(222);
 
     const content = await page.$eval('#redoc-container', (el) => el.textContent ?? '');
-    expect(content).toContain('NESTJS-REDOX API');
+    expect(content).toContain('NestJS Redoc Serve API');
     expect(pageErrors).toEqual([]);
   });
 });

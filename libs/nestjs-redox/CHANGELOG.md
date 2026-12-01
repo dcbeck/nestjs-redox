@@ -2,6 +2,11 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+# 4.0.0
+
+- First release under the `nestjs-redoc-serve` package name.
+- Requires NestJS 12 and Swagger 12. Defaults to Redoc 3.2.0.
+
 # [3.0.0](https://github.com/julianpoemp/nestjs-redox/compare/nestjs-redox-2.4.0...nestjs-redox-3.0.0) (2026-11-03)
 
 ### Features

@@ -8,7 +8,7 @@ import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redox';
+import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redoc-serve';
 
 import { AppModule } from './app/app.module';
 
@@ -19,7 +19,7 @@ async function bootstrap() {
   const port = process.env.PORT || 3000;
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('NESTJS-REDOX API')
+    .setTitle('NestJS Redoc Serve API')
     .setDescription('some description')
     .setVersion('1.0.0')
     .addBearerAuth()

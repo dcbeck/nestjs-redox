@@ -1,12 +1,12 @@
-<h1 style="text-align: center;" align="center">NestJS-Redox v3.x <a href="https://www.npmjs.com/package/nestjs-redox?activeTab=readme"><img alt="NPM Version" src="https://img.shields.io/npm/v/nestjs-redox"></a></h1>
+<h1 style="text-align: center;" align="center">NestJS Redoc Serve <a href="https://www.npmjs.com/package/nestjs-redoc-serve"><img alt="NPM Version" src="https://img.shields.io/npm/v/nestjs-redoc-serve"></a></h1>
 
-<p style="text-align: center;" align="center">This <a href="https://docs.nestjs.com/">NestJS</a> module enables to auto-generate beautiful API docs using <a href="https://www.openapis.org/">Swagger</a> and <a href="https://github.com/Redocly/redoc/tree/main">Redoc</a>. It supports NestJS 11, ExpressJS and Fastify.</p>
+<p style="text-align: center;" align="center">This fork of <a href="https://github.com/julianpoemp/nestjs-redox">nestjs-redox</a> is a <a href="https://docs.nestjs.com/">NestJS</a> module for serving API documentation using <a href="https://www.openapis.org/">Swagger</a> and <a href="https://github.com/Redocly/redoc/tree/main">Redoc</a>. It supports NestJS 12, ExpressJS and Fastify.</p>
 
 <img src="https://github.com/Redocly/redoc/raw/main/images/redoc-layouts.gif" />
 
 ## Features
 
-- NestJS 11 support
+- NestJS 12 support
 - ExpressJS and Fastify support
 - Redoc v3 support with modern interface
 - Multi-user auth basic support
@@ -23,7 +23,7 @@ Using the "standalone" option respects the user's privacy and allows to serve th
 <table>
 <thead>
 <tr>
-<th>nestjs-redox</th>
+<th>Package</th>
 <th>NestJS</th>
 <th>Redoc</th>
 <th></th>
@@ -31,19 +31,25 @@ Using the "standalone" option respects the user's privacy and allows to serve th
 </thead>
 <tbody><tr>
 <td>
-  <a href="https://www.npmjs.com/package/nestjs-redox"><img alt="npm" src="https://img.shields.io/npm/v/nestjs-redox/latest"></a>
+  nestjs-redoc-serve 4.x
 </td>
 <td>
-  v11
+  v12
 </td>
 <td>
 v3
 </td>
-<td><a href="https://github.com/julianpoemp/nestjs-redox">More information</a></td>
+<td><a href="https://github.com/dcbeck/nestjs-redox">More information</a></td>
+</tr>
+<tr>
+<td><a href="https://www.npmjs.com/package/nestjs-redox/v/3.0.0">nestjs-redox 3.0.0</a></td>
+<td>v11</td>
+<td>v3</td>
+<td><a href="https://github.com/julianpoemp/nestjs-redox/tree/nestjs-redox-3.0.0">More information</a></td>
 </tr>
 <tr>
 <td>
-  <a href="https://www.npmjs.com/package/nestjs-redox/v/2x"><img alt="npm" src="https://img.shields.io/npm/v/nestjs-redox/2x"></a>
+  <a href="https://www.npmjs.com/package/nestjs-redox/v/2x">nestjs-redox 2.x</a>
 </td>
 <td>
   v11
@@ -55,7 +61,7 @@ v2
 </tr>
 <tr>
 <td>
-  <a href="https://www.npmjs.com/package/nestjs-redox/v/1x"><img alt="npm" src="https://img.shields.io/npm/v/nestjs-redox/1x"></a>
+  <a href="https://www.npmjs.com/package/nestjs-redox/v/1x">nestjs-redox 1.x</a>
 </td>
 <td>
   v10
@@ -70,23 +76,25 @@ v2
 
 ## Installation
 
-`npm install nestjs-redox`
+NestJS 12 and `@nestjs/swagger` 12 require Node.js 20.19+ on the 20.x line or Node.js 22.12+.
+
+`npm install nestjs-redoc-serve`
 
 ### Standalone
 
-By default NestJSRedox automatically loads the redoc bundle from a CDN. If you want to host it yourself, install redoc via `npm install "redoc@^3.0.1"` and set `standalone` in RedoxOptions parameter to true. An additional fix replaces the redoc logo URL with a local saved image.
+By default NestJS Redoc Serve automatically loads the redoc bundle from a CDN. If you want to host it yourself, install redoc via `npm install "redoc@^3.2.0"` and set `standalone` in RedoxOptions parameter to true. An additional fix replaces the redoc logo URL with a local saved image.
 See chapter "setup".
 
 ### Supported Redoc versions
 
-NestJSRedox supports Redoc `^3.0.0`. If you need Redoc 2, use [nestjs-redox v2.x](https://github.com/julianpoemp/nestjs-redox/tree/v2.x/).
+NestJS Redoc Serve supports Redoc `^3.0.0`. If you need Redoc 2, use [nestjs-redox v2.x](https://github.com/julianpoemp/nestjs-redox/tree/v2.x/).
 
-- **CDN (default):** NestJSRedox loads a pinned Redoc version (`3.0.1`) from the CDN. You can change it using the `redocVersion` option, e.g. `redocVersion: '3.0.0'` or `redocVersion: '3.x'` for the newest Redoc 3 release. `redocVersion: 'latest'` always loads the newest Redoc release, which may be an unsupported major version.
-- **Standalone:** redoc is an optional peer dependency (`^3.0.0`), so npm reports a conflict if you install an unsupported version. On startup NestJSRedox also checks the installed version and throws an error if it isn't `^3.0.0`. Set `allowUnsupportedRedocVersion: true` to skip this check.
+- **CDN (default):** NestJS Redoc Serve loads a pinned Redoc version (`3.2.0`) from the CDN. You can change it using the `redocVersion` option, e.g. `redocVersion: '3.0.0'` or `redocVersion: '3.x'` for the newest Redoc 3 release. `redocVersion: 'latest'` always loads the newest Redoc release, which may be an unsupported major version.
+- **Standalone:** redoc is an optional peer dependency (`^3.0.0`), so npm reports a conflict if you install an unsupported version. On startup NestJS Redoc Serve also checks the installed version and throws an error if it isn't `^3.0.0`. Set `allowUnsupportedRedocVersion: true` to skip this check.
 
 ### Telemetry
 
-Redoc 3 collects anonymous usage data by default. NestJSRedox disables it by setting the Redoc option `disableTelemetry` to `true`. If you want to enable it, set `disableTelemetry: false` in RedocOptions.
+Redoc 3 collects anonymous usage data by default. NestJS Redoc Serve disables it by setting the Redoc option `disableTelemetry` to `true`. If you want to enable it, set `disableTelemetry: false` in RedocOptions.
 
 ### Theming
 
@@ -117,7 +125,7 @@ In your main.ts file, before calling app.listen() insert the module setup (Fasti
 ```typescript
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redox';
+import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redoc-serve';
 import { AppModule } from './app/app.module';
 
 async function bootstrap() {
@@ -125,7 +133,7 @@ async function bootstrap() {
   // ...
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('NESTJS-REDOX API')
+    .setTitle('NestJS Redoc Serve API')
     .setDescription('some description')
     .setVersion('1.0.0')
     .addBearerAuth()
@@ -175,7 +183,7 @@ bootstrap();
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redox';
+import { NestjsRedoxModule, NestJSRedoxOptions, RedocOptions } from 'nestjs-redoc-serve';
 import { AppModule } from './app/app.module';
 
 async function bootstrap() {
@@ -184,7 +192,7 @@ async function bootstrap() {
   // ...
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('NESTJS-REDOX API')
+    .setTitle('NestJS Redoc Serve API')
     .setDescription('some description')
     .setVersion('1.0.0')
     .addBearerAuth()
@@ -230,20 +238,29 @@ bootstrap();
 
 ### Options
 
-For supported options see [Options](https://github.com/julianpoemp/nestjs-redox/blob/main/libs/nestjs-redox/src/lib/types.ts).
+For supported options see [Options](https://github.com/dcbeck/nestjs-redox/blob/main/libs/nestjs-redox/src/lib/types.ts).
 
 ## Changelog
 
-See [Changelog](https://github.com/julianpoemp/nestjs-redox/blob/main/libs/nestjs-redox/CHANGELOG.md).
+See [Changelog](https://github.com/dcbeck/nestjs-redox/blob/main/libs/nestjs-redox/CHANGELOG.md).
 
 ## Development
 
-Clone this repository and run `npm install`. You find the library under `libs/nestjs-redox` and the demo apps under `apps/demo-express`or `apps/demo-fastify`. Please run `npm run format` before commiting and make sure to use valid commit messages (see chapter Contributing).
+Use Node.js 24.15 or later for workspace tooling and tests. Clone this repository and run `npm install`. You find the library under `libs/nestjs-redox` and the demo apps under `apps/demo-express`or `apps/demo-fastify`. Please run `npm run format` before commiting and make sure to use valid commit messages (see chapter Contributing).
 
 ## E2E Testing
 
-Run `npm run test` to run e2e tests.
+Run `npm test` for the unit tests. For browser tests, start a demo with `npm run start:demo:express` or `npm run start:demo:fastify`, then run its matching suite in another terminal.
+
+- Express uses `npx nx e2e demo-express-e2e`.
+- Fastify uses `npx nx e2e demo-fastify-e2e`.
+
+## Releasing the fork
+
+The first fork release is `nestjs-redoc-serve@4.0.0`. Run `npm run build:lib` and `npm run publish:lib -- --dry-run` to verify the package. Run `npm run publish:lib` to publish it.
+
+Tag the release commit with `nestjs-redoc-serve-4.0.0` so `npm run release:lib` can find the fork’s version history for subsequent releases.
 
 ## Contributing
 
-If you want to contribute please create a new issue with your feature request. When your issue was approved you can work on a PR. **If you created a PR without approval and we don't see a need for the PR it won't be merged. To create a PR fork this repository and send a pull request. The commit messages must be formatted after the conventional changelog angular theme. Following scopes are allowed: "nestjs-redox", "demo-express", "demo-fastify" and "project" for changes that affect the whole project.
+If you want to contribute please create a new issue with your feature request. When your issue was approved you can work on a PR. **If you created a PR without approval and we don't see a need for the PR it won't be merged. To create a PR fork this repository and send a pull request. The commit messages must be formatted after the conventional changelog angular theme. Following scopes are allowed: "nestjs-redoc-serve", "demo-express", "demo-fastify" and "project" for changes that affect the whole project.

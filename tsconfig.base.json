@@ -14,7 +14,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "nestjs-redox": ["libs/nestjs-redox/src/index.ts"]
+      "nestjs-redoc-serve": ["libs/nestjs-redox/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,

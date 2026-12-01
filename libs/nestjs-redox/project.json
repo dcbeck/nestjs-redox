@@ -1,5 +1,5 @@
 {
-  "name": "nestjs-redox",
+  "name": "nestjs-redoc-serve",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/nestjs-redox/src",
   "projectType": "library",
@@ -8,7 +8,7 @@
       "executor": "@nx/js:tsc",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/libs/nestjs-redox",
+        "outputPath": "dist/libs/nestjs-redoc-serve",
         "tsConfig": "libs/nestjs-redox/tsconfig.lib.json",
         "packageJson": "libs/nestjs-redox/package.json",
         "main": "libs/nestjs-redox/src/index.ts",
@@ -19,7 +19,7 @@
       "executor": "@jscutlery/semver:version",
       "options": {
         "preset": "angular",
-        "postTargets": ["nestjs-redox:github"],
+        "postTargets": ["nestjs-redoc-serve:github"],
         "baseBranch": "main",
         "commitMessageFormat": "build({projectName}): release version ${version}"
       }
@@ -35,7 +35,7 @@
       "executor": "ngx-deploy-npm:deploy",
       "options": {
         "access": "public",
-        "distFolderPath": "dist/libs/nestjs-redox"
+        "distFolderPath": "dist/libs/nestjs-redoc-serve"
       }
     }
   },

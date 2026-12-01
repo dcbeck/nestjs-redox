@@ -21,7 +21,8 @@ export default [
   {
     files: ['**/*.json'],
     rules: {
-      '@nx/dependency-checks': 'error',
+      // Standalone mode reads the optional Redoc bundle from disk.
+      '@nx/dependency-checks': ['error', { ignoredDependencies: ['redoc'] }],
     },
     languageOptions: {
       parser: jsoncEslintParser,

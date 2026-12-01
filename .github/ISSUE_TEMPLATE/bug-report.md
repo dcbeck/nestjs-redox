@@ -16,7 +16,7 @@ assignees: ''
 ### Additional information
 <!-- Please fill in the additional information -->
 
-**Version of nestjs-redox**: vX.y.z
+**Version of nestjs-redoc-serve** vX.y.z
 
 - [ ] Issue is related to ExpressJS
 - [ ] Issue is related to Fastify

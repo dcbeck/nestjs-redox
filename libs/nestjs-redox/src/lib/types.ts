@@ -145,7 +145,7 @@ export interface RedocOptions {
   logo?: RedocLogo;
 }
 
-export const DEFAULT_REDOC_VERSION = '3.0.1';
+export const DEFAULT_REDOC_VERSION = '3.2.0';
 
 export class NestJSRedoxOptions {
   // served path on that the redoc is available
@@ -169,7 +169,7 @@ export class NestJSRedoxOptions {
    * Redoc version loaded from the CDN (only used if standalone is false). Supported range: ^3.0.0.
    * Set to "3.x" to always load the newest Redoc 3 version or "latest" to load the newest Redoc version (may be a
    * not supported major version).
-   * @default: '3.0.1'
+   * @default: '3.2.0'
    */
   redocVersion?: string = DEFAULT_REDOC_VERSION;
 
