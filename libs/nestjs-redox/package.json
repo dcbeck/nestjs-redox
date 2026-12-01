@@ -1,6 +1,6 @@
 {
   "name": "nestjs-redoc-serve",
-  "version": "4.0.0",
+  "version": "0.0.1",
   "description": "This NestJS module enables to auto-generate beautiful API docs using Swagger and Redoc. It supports NestJS 12, Redoc 3, ExpressJS and Fastify.",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
